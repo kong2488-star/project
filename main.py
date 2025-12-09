@@ -101,19 +101,19 @@ def add_text_to_image(image_path: str, text_content: str, font_size=40):
         
         # 변경된 이미지를 다시 저장
         img.save(image_path)
-        print(f"✅ 이미지에 텍스트가 성공적으로 삽입되었습니다: '{text_content}'")
+        print(f"이미지에 텍스트가 성공적으로 삽입되었습니다: '{text_content}'")
         
     except Exception as e:
-        print(f"❌ 이미지에 텍스트 삽입 중 오류 발생: {e}")
+        print(f" 이미지에 텍스트 삽입 중 오류 발생: {e}")
 
 def make_rag_prompt_for_image():
     #수집된 상위 기사들을 기반으로 이미지 생성용 프롬프트 문자열을 직접 생성하여 반환.
     news_data = get_realtime_data(RSS_FEED_URL)
     if news_data.startswith("오류"):
-        print("2. ❌ 정보 수집 실패:", news_data)
+        print("2.  정보 수집 실패:", news_data)
         return ""
 
-    print("2. 📝 수집된 기사로 프롬프트 생성 중...")
+    print("2.  수집된 기사로 프롬프트 생성 중...")
 
     style_suffix = "**photorealistic, cinematic photography, high-resolution, extremely sharp focus, dramatic lighting, documentary style, color grading**"
     # 원하는 기사 인덱스 선택 (0~MAX_ARTICLES-1)
